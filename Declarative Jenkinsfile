@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Start') {
+            steps {
+                echo "Start Build"
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building on branch: ${env.GIT_BRANCH}"
+            }
+        }
+
+        stage('Tests') {
+            when {
+                branch 'master'
+            }
+            parallel {
+                stage('Unit Test') {
+                    steps {
+                        echo "Running Unit Tests..."
+                    }
+                }
+
+                stage('Integration Test') {
+                    steps {
+                        echo "Running Integration Tests..."
+                    }
+                }
+            }
+        }
+
+        stage('End') {
+            steps {
+                echo "Build Finished"
+            }
+        }
+    }
+}
