@@ -1,0 +1,28 @@
+node {
+    stage('Start') {
+        echo "Start Build"
+    }
+
+    stage('Build') {
+        echo "Building on branch: ${env.GIT_BRANCH}"
+    }
+
+    if (env.GIT_BRANCH == 'origin/master' || env.BRANCH_NAME == 'master') {
+        stage('Tests') {
+            parallel(
+                "Unit Test": {
+                    echo "Running Unit Tests..."
+                },
+                "Integration Test": {
+                    echo "Running Integration Tests..."
+                }
+            )
+        }
+    } else {
+        echo "Not master branch — skipping tests."
+    }
+
+    stage('End') {
+        echo "Build Finished"
+    }
+}
